@@ -77,15 +77,15 @@ def keyword_risk_boost(clause):
             if keyword in clause_lower:
 
                 if severity == "high":
-                    score += 0.20
+                    score += 0.16
 
                 elif severity == "medium":
-                    score += 0.10
+                    score += 0.06
 
                 else:
                     score += 0.05
 
-    return min(score, 0.35)
+    return min(score, 0.27)
 
 
 def build_fallback_description(best_category, best_description, fallback_severity):

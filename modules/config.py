@@ -8,8 +8,8 @@ MODEL_NAME = "all-MiniLM-L6-v2"
 SIMILARITY_THRESHOLDS = {
     "critical": 0.72,
     "high": 0.62,
-    "medium": 0.55,
-    "low": 0.50
+    "medium": 0.60,
+    "low": 0.25
 }
 
 # Maximum allowed risk score

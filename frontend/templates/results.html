@@ -68,6 +68,57 @@
             </article>
         </section>
 
+        <section class="insight-panel">
+            <div class="insight-copy">
+                <span class="panel-kicker">Severity Snapshot</span>
+                <h2>Clause distribution at a glance</h2>
+                <p>
+                    A minimal breakdown of the analysis so the risk balance is easier to scan
+                    before reviewing individual clauses.
+                </p>
+                <div class="severity-legend">
+                    <div class="legend-item">
+                        <span class="legend-swatch legend-critical"></span>
+                        <span>Critical · {{ severity_count['critical'] }}</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-swatch legend-high"></span>
+                        <span>High · {{ severity_count['high'] }}</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-swatch legend-medium"></span>
+                        <span>Medium · {{ severity_count['medium'] }}</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-swatch legend-low"></span>
+                        <span>Low · {{ severity_count['low'] }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="severity-chart-card">
+                {% set total = total_clauses if total_clauses else 1 %}
+                {% set critical_pct = (severity_count['critical'] / total * 100) %}
+                {% set high_pct = (severity_count['high'] / total * 100) %}
+                {% set medium_pct = (severity_count['medium'] / total * 100) %}
+                {% set low_pct = (severity_count['low'] / total * 100) %}
+                <div
+                    class="severity-donut{% if total_clauses == 0 %} severity-donut-empty{% endif %}"
+                    style="
+                        --critical: {{ '%.2f'|format(critical_pct) }}%;
+                        --high: {{ '%.2f'|format(high_pct) }}%;
+                        --medium: {{ '%.2f'|format(medium_pct) }}%;
+                        --low: {{ '%.2f'|format(low_pct) }}%;
+                    "
+                    aria-label="Severity distribution pie chart"
+                >
+                    <div class="severity-donut-core">
+                        <strong>{{ total_clauses }}</strong>
+                        <span>Clauses</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="results-toolbar">
             <div class="toolbar-copy">
                 <h2>Clause Breakdown</h2>

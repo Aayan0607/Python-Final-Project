@@ -95,10 +95,10 @@ plt.yticks(range(len(labels)), labels)
 plt.show()
 
 
-# # ---------------------------
-# # GRAPH 2: CLASS DISTRIBUTION
-# # ---------------------------
-# plt.figure()
-# pd.Series(y_pred).value_counts().plot(kind="bar")
-# plt.title("Predicted Severity Distribution")
-# plt.show()
+# ---------------------------
+# GRAPH 2: CLASS DISTRIBUTION
+# ---------------------------
+plt.figure()
+pd.Series(y_pred).value_counts().plot(kind="bar")
+plt.title("Predicted Severity Distribution")
+plt.show()
